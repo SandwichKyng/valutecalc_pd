@@ -1,34 +1,52 @@
-const apjoms1 = document.addEventListener("apjoms");
-const currency1 = document.addEventListener("currency")
-const button = document.addEventListener("btn")
-const output = document.addEventListener("out")
+
+const apjoms1 = document.getElementById("apjoms");
+const c1 = document.getElementById("currency");
+const c2 = document.getElementById("currency2");
+const button = document.getElementById("btn");
+const output = document.getElementById("out");
+const history = document.getElementById("history")
 
 button.addEventListener('click', handleClick);
 
-function handleClick(){
 
-    output.innerHTML = apjoms1.value * currency1;
+const euros = {
+    EUR: 1,
+    USD: 1.1140,
+    GBP: 0.8456,
+};
 
-    if(EUR){
-       output.innerHTML
+const usds = {
+    EUR: 0.82,
+    USD: 1,
+    GBP: 0.70,
+};
+
+const gbps = {
+    EUR: 1.08,
+    USD: 1.21,
+    GBP: 1,
+};
+
+let historyText = "";
+
+function handleClick() {
+
+    let result = "";
+    if (c1.value == "EUR") {
+        result = apjoms1.value * euros[c2.value];
+    }
+    if (c1.value == "USD") {
+        result = apjoms1.value * usds[c2.value];
+    }
+    if (c1.value == "GBP") {
+        result = apjoms1.value * gbps[c2.value];
     }
 
-}
+    output.innerHTML = result;
 
-const EUR = [
-    EUR = 1;
-    USD = 1.1140;
-    GBP = 0.8456;
-]
+    historyText += result + "<br>";
+    history.innerHTML = historyText;
+};
 
-const USD = [
-    EUR = 0.82;
-    USD = 1;
-    GBP = 0.70;
-]
 
-const GBP = [
-    EUR = 1.08;
-    USD = 1.21;
-    GBP = 1;
-]
+
